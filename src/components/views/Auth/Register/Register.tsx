@@ -26,7 +26,7 @@ const Register = () => {
           height={300}
         />
         <Image
-          src="/images/illustations/login.svg"
+          src="/images/illustrations/login.svg"
           alt="login"
           className="w-2/3 lg:w-full"
           width={512}
