@@ -8,7 +8,7 @@ interface PropTypes {
 
 const ActivationPage = (props: PropTypes) => {
   return (
-    <AuthLayout title="Pendaftaran | Activation">
+    <AuthLayout title="Course | Activation">
       <Activation {...props} />
     </AuthLayout>
   );

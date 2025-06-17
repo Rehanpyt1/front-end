@@ -47,4 +47,13 @@ interface IUpdatePassword {
   confirmPassword: string;
 }
 
-export type { IRegister };
+export type {
+  IRegister,
+  IActivation,
+  JWTExtended,
+  SessionExtended,
+  UserExtended,
+  ILogin,
+  IProfile,
+  IUpdatePassword,
+};

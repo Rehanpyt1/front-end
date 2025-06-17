@@ -20,12 +20,6 @@ const Register = () => {
     <div className="lg:gap20 flex w-full flex-col items-center justify-center gap-10 lg:flex-row">
       <div className="flex w-full flex-col items-center justify-center gap-10 lg:w-1/3">
         <Image
-          src="/images/general/logo.png"
-          alt="logo"
-          width={300}
-          height={300}
-        />
-        <Image
           src="/images/illustrations/login.svg"
           alt="login"
           className="w-2/3 lg:w-full"
@@ -85,6 +79,7 @@ const Register = () => {
                 />
               )}
             />
+
             <Controller
               name="email"
               control={control}

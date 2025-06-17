@@ -4,7 +4,7 @@ interface PropTypes {
   title?: string;
 }
 const PageHead = (props: PropTypes) => {
-  const { title = "Pendaftaran" } = props;
+  const { title = "Course" } = props;
   return (
     <Head>
       <title>{title}</title>

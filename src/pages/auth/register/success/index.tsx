@@ -3,7 +3,7 @@ import RegisterSuccess from "@/components/views/Auth/RegisterSuccess";
 
 const RegisterSuccessPage = () => {
   return (
-    <AuthLayout title="Pendaftaran | Register Success">
+    <AuthLayout title="Course | Register Success">
       <RegisterSuccess />
     </AuthLayout>
   );
