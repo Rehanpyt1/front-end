@@ -9,7 +9,7 @@ import {
 const SIDEBAR_ADMIN = [
   {
     key: "event",
-    label: "Event",
+    label: "Information",
     href: "/admin/event",
     icon: <CiViewList />,
   },
