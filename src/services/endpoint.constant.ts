@@ -2,7 +2,7 @@ const endpoint = {
   AUTH: "/auth",
   BANNER: "/banners",
   CATEGORY: "/category",
-  EVENT: "/events",
+  COURSE: "/courses",
   MEDIA: "/media",
   ORDER: "/orders",
   REGION: "/regions",

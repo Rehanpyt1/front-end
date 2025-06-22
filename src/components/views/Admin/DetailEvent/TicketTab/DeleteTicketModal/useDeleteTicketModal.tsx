@@ -26,7 +26,7 @@ const useDeleteTicketModal = () => {
     onSuccess: () => {
       setToaster({
         type: "success",
-        message: "Delete ticket success",
+        message: "Delete Voucher success",
       });
     },
   });
