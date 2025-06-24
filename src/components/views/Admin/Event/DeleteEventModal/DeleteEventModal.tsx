@@ -51,10 +51,10 @@ const DeleteEventModal = (props: PropTypes) => {
       scrollBehavior="inside"
     >
       <ModalContent className="m-4">
-        <ModalHeader>Delete Event</ModalHeader>
+        <ModalHeader>Delete Course</ModalHeader>
         <ModalBody>
           <p className="text-medium">
-            Are you sure you want to delete this event?
+            Are you sure you want to delete this Course?
           </p>
         </ModalBody>
         <ModalFooter>
