@@ -103,7 +103,7 @@ const DetailEvent = () => {
             </Tab>
             <Tab key="Ticket" title="Ticket">
               <h2 className="text-xl font-semibold text-foreground-700">
-                Ticket
+                Harga
               </h2>
               <div className="mt-2 flex flex-col gap-8">
                 {dataTicket?.map((ticket: ITicket) => (

@@ -48,7 +48,7 @@ const useLogin = () => {
     onError: () => {
       setToaster({
         type: "error",
-        message: "Username or Password is Wrong",
+        message: "Your credential is wrong",
       });
     },
     onSuccess: () => {

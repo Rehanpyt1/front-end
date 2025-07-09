@@ -81,7 +81,7 @@ const DetailEventCart = (props: PropTypes) => {
             as={Link}
             href={`/auth/login?callbackUrl=/event/${router.query.slug}`}
           >
-            Login for book ticket
+            Login Untuk Daftar Kursus
           </Button>
         </CardBody>
       )}
