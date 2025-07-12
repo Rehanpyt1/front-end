@@ -13,16 +13,19 @@ const HomeCategoryList = (props: PropTypes) => {
   return (
     <Card className="mx-6 mb-8 p-8 lg:mx-0">
       <CardHeader className="p-0">
-        <h1 className="text-2xl font-bold text-danger">Course By Category</h1>
+        <h1 className="text-2xl font-bold text-danger">
+          Kategori kursus dan workshop
+        </h1>
       </CardHeader>
       <CardBody className="mt-4 p-0">
-        <div className="grid auto-cols-[8rem] grid-flow-col gap-4 overflow-x-auto lg:grid-cols-8">
+        {/* Mengubah grid menjadi flexbox agar lebih mudah diatur rata tengah */}
+        <div className="flex flex-wrap justify-center gap-4">
           {!isLoading
             ? categories?.map((category) => (
                 <Link
                   href={`/event?category=${category._id}`}
                   key={`category-${category._id}`}
-                  className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border p-4"
+                  className="flex aspect-square w-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border p-4" // Menambahkan w-32 untuk lebar tetap
                 >
                   <Image
                     src={`${category.icon}`}
@@ -31,13 +34,16 @@ const HomeCategoryList = (props: PropTypes) => {
                     height={100}
                     className="1/2"
                   />
-                  <p className="text-md font-bold">{category.name}</p>
+                  <p className="text-md text-center font-bold">
+                    {category.name}
+                  </p>{" "}
+                  {/* Menambahkan text-center */}
                 </Link>
               ))
             : Array.from({ length: 8 }).map((_, i) => (
                 <Skeleton
                   key={`list-category-skeleton-${i}`}
-                  className="aspect-square rounded-xl"
+                  className="aspect-square w-32 rounded-xl" // Menambahkan w-32 agar ukuran skeleton sama
                 />
               ))}
         </div>

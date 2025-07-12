@@ -4,8 +4,8 @@ import DetailTransaction from "@/components/views/Member/DetailTransaction";
 const DetailTransactionMemberPage = () => {
   return (
     <DashboardLayout
-      title="Detail Transaction"
-      description="Information for spesific transaction"
+      title="Detail Transaksi"
+      description="Informasi untuk transaksi khusus"
       type="member"
     >
       <DetailTransaction />

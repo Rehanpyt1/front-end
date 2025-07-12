@@ -8,6 +8,12 @@ const RegisterSuccess = () => {
     <div className="flex w-screen flex-col items-center justify-center gap-10 p-4">
       <div className="flex flex-col items-center justify-center gap-10">
         <Image
+          src="/images/general/logo.svg"
+          alt="logo"
+          width={180}
+          height={180}
+        />
+        <Image
           src="/images/illustrations/email-send.svg"
           alt="success"
           width={300}

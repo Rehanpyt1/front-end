@@ -44,9 +44,9 @@ const InfoTab = (props: PropTypes) => {
   return (
     <Card className="w-full p-4 lg:w-1/2">
       <CardHeader className="flex-col items-center">
-        <h1 className="w-full text-xl font-bold">User Information</h1>
+        <h1 className="w-full text-xl font-bold">Data Diri </h1>
         <p className="w-full text-small text-default-400">
-          Manage information of this account
+          Mengelola informasi akun ini
         </p>
       </CardHeader>
       <CardBody>

@@ -6,6 +6,7 @@ import { getSession } from "next-auth/react";
 const headers = {
   "Content-Type": "application/json",
 };
+
 const instance = axios.create({
   baseURL: environment.API_URL,
   headers,
@@ -16,7 +17,7 @@ instance.interceptors.request.use(
   async (request) => {
     const session: SessionExtended | null = await getSession();
     if (session && session.accessToken) {
-      request.headers.Authorization = "Bearer ${session.accesToken}";
+      request.headers.Authorization = `Bearer ${session.accessToken}`;
     }
     return request;
   },

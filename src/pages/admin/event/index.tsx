@@ -4,8 +4,8 @@ import Event from "@/components/views/Admin/Event";
 const AdminEventPage = () => {
   return (
     <DashboardLayout
-      title="Course Update"
-      description="Menambahakan Informasi Keterangan Kursus Dan Workshop."
+      title="Details Course"
+      description="Menambahakan Informasi Detail Keterangan Kursus Dan Workshop."
       type="admin"
     >
       <Event />

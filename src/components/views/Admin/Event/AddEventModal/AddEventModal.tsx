@@ -124,7 +124,7 @@ const AddEventModal = (props: PropTypes) => {
                       isInvalid={errors.category !== undefined}
                       errorMessage={errors.category?.message}
                       onSelectionChange={(value) => onChange(value)}
-                      placeholder="Search category here..."
+                      placeholder="Masukkan kategori kursus disni..."
                     >
                       {(category: ICategory) => (
                         <AutocompleteItem key={`${category._id}`}>
@@ -260,7 +260,7 @@ const AddEventModal = (props: PropTypes) => {
                       isInvalid={errors.region !== undefined}
                       errorMessage={errors.region?.message}
                       onSelectionChange={(value) => onChange(value)}
-                      placeholder="Search city here..."
+                      placeholder="Masukkan Kota disini..."
                     >
                       {(regency: IRegency) => (
                         <AutocompleteItem key={`${regency.id}`}>

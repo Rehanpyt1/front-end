@@ -17,26 +17,31 @@ const Register = () => {
     errors,
   } = useRegister();
   return (
-    <div className="lg:gap20 flex w-full flex-col items-center justify-center gap-10 lg:flex-row">
+    <div className="flex w-full flex-col items-center justify-center gap-10 lg:flex-row lg:gap-20">
       <div className="flex w-full flex-col items-center justify-center gap-10 lg:w-1/3">
+        <Image
+          src="/images/general/logo.svg"
+          alt="logo"
+          width={180}
+          height={180}
+        />
         <Image
           src="/images/illustrations/login.svg"
           alt="login"
           className="w-2/3 lg:w-full"
-          width={512}
-          height={512}
+          width={1024}
+          height={1024}
         />
       </div>
       <Card>
         <CardBody className="p-8">
-          <h2 className="text-xl font-bold text-danger-500">Create Account</h2>
+          <h2 className="text-2xl font-bold text-danger-500">Create Account</h2>
           <p className="mb-4 mt-2 text-small">
             Have an account?&nbsp;
             <Link href="/auth/login" className="font-semibold text-danger-400">
               Login here
             </Link>
           </p>
-
           {errors.root && (
             <p className="mb-2 font-medium text-danger">
               {errors?.root?.message}
@@ -79,7 +84,6 @@ const Register = () => {
                 />
               )}
             />
-
             <Controller
               name="email"
               control={control}
