@@ -53,23 +53,9 @@ const useDetailEvent = () => {
   };
 
   const handleChangeQuantity = (type: "increment" | "decrement") => {
-    if (type === "increment") {
-      if (cart.quantity < dataTicketInCart?.quantity) {
-        setCart((prev: ICart) => ({
-          ...prev,
-          quantity: prev.quantity + 1,
-        }));
-      }
-    } else {
-      if (cart.quantity <= 1) {
-        setCart(defaultCart);
-      } else {
-        setCart((prev: ICart) => ({
-          ...prev,
-          quantity: prev.quantity - 1,
-        }));
-      }
-    }
+    console.log(
+      `Attempted to change quantity: ${type}, but functionality is disabled.`,
+    );
   };
 
   const createOrder = async () => {

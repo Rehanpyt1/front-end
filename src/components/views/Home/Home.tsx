@@ -23,7 +23,7 @@ const Home = () => {
         isLoadingBanners={isLoadingBanners}
       />
       <HomeEventList
-        title="Rekomendasi Kursus"
+        title="Rekomendasi"
         events={dataFeaturedEvents?.data}
         isLoading={isLoadingFeaturedEvents}
         urlMore="/event?isFeatured=true"
@@ -41,7 +41,7 @@ const Home = () => {
         />
       </Skeleton>
       <HomeEventList
-        title="Kursus Terbaru"
+        title="Terbaru"
         events={dataLatestEvents?.data}
         isLoading={isLoadingLatestEvents}
       />

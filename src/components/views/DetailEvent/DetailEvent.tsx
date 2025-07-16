@@ -101,7 +101,7 @@ const DetailEvent = () => {
                 <p className="text-foreground-500">{dataEvent?.description}</p>
               </Skeleton>
             </Tab>
-            <Tab key="Ticket" title="Ticket">
+            <Tab key="Ticket" title="Transaction">
               <h2 className="text-xl font-semibold text-foreground-700">
                 Harga
               </h2>
