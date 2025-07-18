@@ -35,9 +35,9 @@ const Register = () => {
       </div>
       <Card>
         <CardBody className="p-8">
-          <h2 className="text-2xl font-bold text-danger-500">Create Account</h2>
+          <h2 className="text-2xl font-bold text-danger-500">Buat Akun</h2>
           <p className="mb-4 mt-2 text-small">
-            Have an account?&nbsp;
+            Punya akun?&nbsp;
             <Link href="/auth/login" className="font-semibold text-danger-400">
               Login here
             </Link>

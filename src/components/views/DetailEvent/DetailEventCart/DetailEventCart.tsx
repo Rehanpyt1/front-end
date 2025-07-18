@@ -29,7 +29,7 @@ const DetailEventCart = (props: PropTypes) => {
       {session.status === "authenticated" ? (
         <CardBody className="gap-2">
           {cart.ticket === "" ? (
-            <p className="text-foreground-500">Your cart is empty</p>
+            <p className="text-foreground-500">Daftar</p>
           ) : (
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -49,7 +49,7 @@ const DetailEventCart = (props: PropTypes) => {
             className="disabled:bg-danger-200"
             onPress={onCreateOrder}
           >
-            {isLoading ? <Spinner size="sm" color="white" /> : "Checkout"}
+            {isLoading ? <Spinner size="sm" color="white" /> : "BAYAR"}
           </Button>
         </CardBody>
       ) : (

@@ -3,7 +3,7 @@ import Event from "@/components/views/Event";
 
 const EventPage = () => {
   return (
-    <LandingPageLayout title="Course">
+    <LandingPageLayout title="Pendaftaran | Course">
       <Event />
     </LandingPageLayout>
   );

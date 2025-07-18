@@ -5,7 +5,7 @@ const AdminDetailCategoryPage = () => {
   return (
     <DashboardLayout
       title="Detail Category"
-      description="Manage information for this category."
+      description="Kelola informasi untuk kategori ini."
       type="admin"
     >
       <DetailCategory />

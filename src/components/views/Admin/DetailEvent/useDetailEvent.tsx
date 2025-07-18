@@ -43,7 +43,7 @@ const useDetailEvent = () => {
       refetchEvent();
       setToaster({
         type: "success",
-        message: "Success update event",
+        message: "Success update course",
       });
     },
   });

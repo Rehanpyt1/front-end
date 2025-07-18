@@ -5,7 +5,7 @@ const ProfileMemberPage = () => {
   return (
     <DashboardLayout
       title="Profile"
-      description="Manage your profile and security"
+      description="Kelola profil dan keamanan data Anda"
       type="member"
     >
       <Profile />

@@ -76,7 +76,7 @@ const LandingPageLayoutNavbar = () => {
           <Input
             isClearable
             className="w-[300px]"
-            placeholder="Search Course"
+            placeholder="Search"
             startContent={<CiSearch />}
             onClear={() => setSearch("")}
             onChange={handleSearch}

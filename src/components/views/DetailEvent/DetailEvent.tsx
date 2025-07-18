@@ -36,7 +36,7 @@ const DetailEvent = () => {
       <Skeleton className="h-6 w-1/4 rounded-lg" isLoaded={!!dataEvent?.name}>
         <Breadcrumbs>
           <BreadcrumbItem href="/">Home</BreadcrumbItem>
-          <BreadcrumbItem href="/event">Event</BreadcrumbItem>
+          <BreadcrumbItem href="/event">Course</BreadcrumbItem>
           <BreadcrumbItem>{dataEvent?.name}</BreadcrumbItem>
         </Breadcrumbs>
       </Skeleton>
@@ -52,24 +52,24 @@ const DetailEvent = () => {
             </h1>
           </Skeleton>
           <Skeleton
-            className="mb-2 h-6 w-1/2 rounded-lg"
+            className="mb-2 h-6 w-full rounded-lg"
             isLoaded={!!dataEvent?.startDate || !!dataEvent?.endDate}
           >
-            <div className="flex items-center gap-2 text-foreground-500">
-              <FaClock width={16} />
-              <p>
+            <div className="flex items-start gap-2 text-foreground-500">
+              <FaClock className="mt-1 flex-shrink-0" width={16} />
+              <p className="break-words text-sm leading-relaxed">
                 {convertTime(dataEvent?.startDate)} -{" "}
                 {convertTime(dataEvent?.endDate)}
               </p>
             </div>
           </Skeleton>
           <Skeleton
-            className="mb-2 h-6 w-1/2 rounded-lg"
+            className="mb-2 h-6 w-full rounded-lg"
             isLoaded={!!dataEvent?.isOnline || !!dataEvent?.location}
           >
-            <div className="flex items-center gap-2 text-foreground-500">
-              <FaLocationDot width={16} />
-              <p>
+            <div className="flex items-start gap-2 text-foreground-500">
+              <FaLocationDot className="mt-1 flex-shrink-0" width={16} />
+              <p className="break-words text-sm leading-relaxed">
                 {dataEvent?.isOnline ? "Online" : "Offline"}{" "}
                 {dataEvent?.isOnline
                   ? ""
@@ -92,7 +92,7 @@ const DetailEvent = () => {
           <Tabs aria-label="Tab Detail Event" fullWidth>
             <Tab key="Description" title="Description">
               <h2 className="text-xl font-semibold text-foreground-700">
-                About Event
+                About Course
               </h2>
               <Skeleton
                 className="mt-2 h-32 w-full rounded-lg"

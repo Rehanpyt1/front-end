@@ -48,7 +48,7 @@ const useAddTicketModal = () => {
     onSuccess: () => {
       setToaster({
         type: "success",
-        message: "Success add Voucher",
+        message: "Success add Ticket",
       });
       reset();
     },

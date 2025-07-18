@@ -5,7 +5,7 @@ const AdminBannerPage = () => {
   return (
     <DashboardLayout
       title="Banner"
-      description="List of all banners, create new banner, and manage existing banners."
+      description="Daftar semua banner, buat banner baru, dan kelola banner yang sudah ada"
       type="admin"
     >
       <Banner />

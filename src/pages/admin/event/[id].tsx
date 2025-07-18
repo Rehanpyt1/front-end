@@ -5,7 +5,7 @@ const AdminDetailEventPage = () => {
   return (
     <DashboardLayout
       title="Detail Course"
-      description="Manage information for this event."
+      description="Kelola Informasi Kursus dan Workshop."
       type="admin"
     >
       <DetailEvent />

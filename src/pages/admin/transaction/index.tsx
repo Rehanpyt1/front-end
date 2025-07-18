@@ -4,8 +4,8 @@ import Transaction from "@/components/views/Admin/Transaction";
 const TransactionAdminPage = () => {
   return (
     <DashboardLayout
-      title="Transaction"
-      description="List of all transaction"
+      title="Transaksi"
+      description="Daftar semua transaksi"
       type="admin"
     >
       <Transaction />

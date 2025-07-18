@@ -5,7 +5,7 @@ const AdminCategoryPage = () => {
   return (
     <DashboardLayout
       title="Category"
-      description="List of all Categories, create new category, and manage existing categories."
+      description="Daftar semua Kategori, buat kategori baru, dan kelola kategori yang ada."
       type="admin"
     >
       <Category />

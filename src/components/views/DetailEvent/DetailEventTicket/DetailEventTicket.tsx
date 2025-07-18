@@ -1,12 +1,6 @@
 import { ICart, ITicket } from "@/types/Ticket";
 import { convertIDR } from "@/utils/currency";
-import {
-  Accordion,
-  AccordionItem,
-  Button,
-  Card,
-  Chip,
-} from "@heroui/react";
+import { Accordion, AccordionItem, Button, Card, Chip } from "@heroui/react";
 import { useSession } from "next-auth/react";
 
 interface PropTypes {
@@ -59,7 +53,7 @@ const DetailEventTicket = (props: PropTypes) => {
             disabled={cart?.ticket === ticket._id}
             onPress={handleAddToCart}
           >
-            Add To Cart
+            Add
           </Button>
         )}
       </div>

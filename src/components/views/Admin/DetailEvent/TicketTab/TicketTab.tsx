@@ -60,7 +60,7 @@ const TicketTab = () => {
         <CardHeader className="items-center justify-between">
           <div className="flex flex-col items-center">
             <h1 className="w-full text-xl font-bold">
-              Voucher kursus & workshop
+              Tiket kursus & workshop
             </h1>
             <p className="w-full text-small text-default-400">
               Mengelola informasi Kuota tersedia untuk pendaftaran kursus &
@@ -68,7 +68,7 @@ const TicketTab = () => {
             </p>
           </div>
           <Button color="danger" onPress={addTicketModal.onOpen}>
-            Add New Voucher
+            Add New Ticket
           </Button>
         </CardHeader>
         <CardBody className="pt-0">

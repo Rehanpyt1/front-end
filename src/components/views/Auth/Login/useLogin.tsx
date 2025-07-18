@@ -39,7 +39,7 @@ const useLogin = () => {
       callbackUrl,
     });
     if (result?.error && result?.status === 401) {
-      throw new Error("Login Failed");
+      throw new Error("Gagal Login");
     }
   };
 
@@ -48,14 +48,14 @@ const useLogin = () => {
     onError: () => {
       setToaster({
         type: "error",
-        message: "Your credential is wrong",
+        message: "Data Anda Tidak Valid",
       });
     },
     onSuccess: () => {
       reset();
       setToaster({
         type: "success",
-        message: "Login success",
+        message: "Berhasil login",
       });
       router.push(callbackUrl);
     },
