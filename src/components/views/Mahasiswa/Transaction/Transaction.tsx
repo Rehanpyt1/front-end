@@ -46,7 +46,7 @@ const Banner = () => {
           return (
             <DropdownAction
               onPressButtonDetail={() =>
-                push(`/member/transaction/${transaction?.orderId}`)
+                push(`/mahasiswa/transaction/${transaction?.orderId}`)
               }
               hideButtonDelete
             />

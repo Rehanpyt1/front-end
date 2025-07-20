@@ -1,16 +1,16 @@
 import DashboardLayout from "@/components/layouts/DashboardLayout";
-import Profile from "@/components/views/Member/Profile";
+import Profile from "@/components/views/Mahasiswa/Profile";
 
-const ProfileMemberPage = () => {
+const ProfileMahasiswaPage = () => {
   return (
     <DashboardLayout
       title="Profile"
       description="Kelola profil dan keamanan data Anda"
-      type="member"
+      type="mahasiswa"
     >
       <Profile />
     </DashboardLayout>
   );
 };
 
-export default ProfileMemberPage;
+export default ProfileMahasiswaPage;

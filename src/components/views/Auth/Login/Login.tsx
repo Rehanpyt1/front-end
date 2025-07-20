@@ -64,7 +64,7 @@ const Login = () => {
                 <Input
                   {...field}
                   type="text"
-                  label="Email / Username"
+                  label="Email / NPM"
                   variant="bordered"
                   autoComplete="off"
                   isInvalid={errors.identifier !== undefined}

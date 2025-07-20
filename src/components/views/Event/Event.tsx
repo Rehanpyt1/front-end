@@ -50,7 +50,7 @@ const Event = () => {
                 height={200}
               />
               <h2 className="text-center text-2xl font-bold text-danger">
-                Event is empty
+                Course is empty
               </h2>
             </div>
           )}

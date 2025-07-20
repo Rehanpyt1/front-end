@@ -70,17 +70,17 @@ const Register = () => {
               )}
             />
             <Controller
-              name="username"
+              name="npm"
               control={control}
               render={({ field }) => (
                 <Input
                   {...field}
                   type="text"
-                  label="Username"
+                  label="NPM"
                   variant="bordered"
                   autoComplete="off"
-                  isInvalid={errors.username !== undefined}
-                  errorMessage={errors.username?.message}
+                  isInvalid={errors.npm !== undefined}
+                  errorMessage={errors.npm?.message}
                 />
               )}
             />

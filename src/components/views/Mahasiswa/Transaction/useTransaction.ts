@@ -8,9 +8,9 @@ const useTransaction = () => {
   const router = useRouter();
   const { currentLimit, currentPage, currentSearch } = useChangeUrl();
 
-  const getMemberTransactions = async () => {
+  const getMahasiswaTransactions = async () => {
     let params = `limit=${currentLimit}&page=${currentPage}&search=${currentSearch}`;
-    const res = await orderServices.getMemberOrder(params);
+    const res = await orderServices.getMahasiswaOrder(params);
     const { data } = res;
     return data;
   };
@@ -21,8 +21,13 @@ const useTransaction = () => {
     isRefetching: isRefetchingTransactions,
     refetch: refetchTransactions,
   } = useQuery({
-    queryKey: ["MemberTransaction", currentPage, currentLimit, currentSearch],
-    queryFn: () => getMemberTransactions(),
+    queryKey: [
+      "MahasiswaTransaction",
+      currentPage,
+      currentLimit,
+      currentSearch,
+    ],
+    queryFn: () => getMahasiswaTransactions(),
     enabled: router.isReady && !!currentPage && !!currentLimit,
   });
 

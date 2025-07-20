@@ -54,13 +54,12 @@ const InfoTab = (props: PropTypes) => {
           className="flex flex-col gap-4"
           onSubmit={handleSubmitUpdateInfo(onUpdate)}
         >
-          <Skeleton isLoaded={!!dataProfile?.username} className="rounded-lg">
+          <Skeleton isLoaded={!!dataProfile?.npm} className="rounded-lg">
             <Input
-              label="Username"
+              label="npm"
               labelPlacement="outside"
               variant="flat"
-              disabled
-              value={dataProfile?.username}
+              value={dataProfile?.npm}
             />
           </Skeleton>
           <Skeleton isLoaded={!!dataProfile?.email} className="rounded-lg">
@@ -68,7 +67,6 @@ const InfoTab = (props: PropTypes) => {
               label="Email"
               labelPlacement="outside"
               variant="flat"
-              disabled
               value={dataProfile?.email}
             />
           </Skeleton>

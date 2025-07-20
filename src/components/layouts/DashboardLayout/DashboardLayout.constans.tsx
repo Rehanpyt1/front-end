@@ -9,7 +9,7 @@ import {
 const SIDEBAR_ADMIN = [
   {
     key: "event",
-    label: "Information",
+    label: "Detail Information",
     href: "/admin/event",
     icon: <CiViewList />,
   },
@@ -33,19 +33,19 @@ const SIDEBAR_ADMIN = [
   },
 ];
 
-const SIDEBAR_MEMBER = [
+const SIDEBAR_MAHASISWA = [
   {
     key: "transaction",
     label: "Transaction",
-    href: "/member/transaction",
+    href: "/mahasiswa/transaction",
     icon: <CiWallet />,
   },
   {
     key: "profile",
     label: "Profile",
-    href: "/member/profile",
+    href: "/mahasiswa/profile",
     icon: <CiUser />,
   },
 ];
 
-export { SIDEBAR_ADMIN, SIDEBAR_MEMBER };
+export { SIDEBAR_ADMIN, SIDEBAR_MAHASISWA };

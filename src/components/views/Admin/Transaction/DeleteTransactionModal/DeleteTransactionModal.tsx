@@ -54,7 +54,7 @@ const DeleteTransactionModal = (props: PropTypes) => {
         <ModalHeader>Delete Transaction</ModalHeader>
         <ModalBody>
           <p className="text-medium">
-            Are you sure you want to delete this transaction?
+            Apakah Anda yakin ingin menghapus transaksi ini?
           </p>
         </ModalBody>
         <ModalFooter>

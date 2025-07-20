@@ -23,6 +23,7 @@ interface IEvent {
     coordinates: number[];
   };
   banner?: string | FileList;
+  whatsappGroupLink?: string;
 }
 
 interface IEventForm extends IEvent {

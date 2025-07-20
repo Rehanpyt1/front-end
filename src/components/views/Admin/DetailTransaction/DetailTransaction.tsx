@@ -6,7 +6,6 @@ import { convertTime } from "@/utils/date";
 import Link from "next/link";
 import Script from "next/script";
 import environment from "@/config/environment";
-
 const DetailTransaction = () => {
   const { dataTransaction, dataEvent, dataTicket } = useDetailTransaction();
   return (
@@ -25,7 +24,7 @@ const DetailTransaction = () => {
               </Skeleton>
             </div>
             <div>
-              <p className="text-sm font-semibold">Ticket:</p>
+              <p className="text-sm font-semibold">Course:</p>
               <Skeleton
                 isLoaded={!!dataTicket?.name}
                 className="h-4 rounded-md"
@@ -66,7 +65,7 @@ const DetailTransaction = () => {
         </div>
         {dataTransaction?.status === "completed" && (
           <div className="flex flex-col gap-2">
-            <h4 className="font-bold">Ticket:</h4>
+            <h4 className="font-bold">Course:</h4>
             <div className="mt-2 flex flex-col gap-4">
               {dataTransaction?.vouchers.map(
                 (voucher: { voucherId: string }) => (
@@ -109,6 +108,12 @@ const DetailTransaction = () => {
                             Join Now
                           </Button>
                         )}
+                        <div className="font-bold">
+                          <p className="text-foreground-500">Address</p>
+                          <p className="text-danger">
+                            {dataEvent.location.address}
+                          </p>
+                        </div>
                       </div>
                     </CardBody>
                   </Card>

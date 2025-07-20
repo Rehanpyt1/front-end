@@ -1,14 +1,21 @@
 import { Button, Card, CardBody, Chip, Skeleton } from "@heroui/react";
 import useDetailTransaction from "./useDetailTransaction";
 import { convertIDR } from "@/utils/currency";
-import { QRCodeSVG } from "qrcode.react";
+// import { QRCodeSVG } from "qrcode.react"; // TIDAK DIGUNAKAN LAGI UNTUK QR CODE DINAMIS
 import { convertTime } from "@/utils/date";
 import Link from "next/link";
 import Script from "next/script";
 import environment from "@/config/environment";
+import Image from "next/image"; // Import komponen Image dari Next.js
 
 const DetailTransaction = () => {
   const { dataTransaction, dataEvent, dataTicket } = useDetailTransaction();
+
+  // Tautan WhatsApp komunitas Anda (HARDCODED)
+  const whatsappCommunityLink =
+    "https://chat.whatsapp.com/IvBufSZfBas7Lh2HZ9elZC";
+  const whatsappQrPath = "/images/QRcode/qr-code.png"; // Path ke gambar QR WhatsApp komunitas Anda
+
   return (
     <Card className="px-5 py-4">
       <Script
@@ -30,7 +37,7 @@ const DetailTransaction = () => {
               </Skeleton>
             </div>
             <div>
-              <p className="text-sm font-semibold">Ticket:</p>
+              <p className="text-sm font-semibold">Course:</p>
               <Skeleton
                 isLoaded={!!dataTicket?.name}
                 className="h-4 rounded-md"
@@ -71,7 +78,9 @@ const DetailTransaction = () => {
         </div>
         {dataTransaction?.status === "completed" && (
           <div className="flex flex-col gap-2">
-            <h4 className="font-bold">Ticket:</h4>
+            {/* Heading tetap mengacu pada QR untuk bergabung grup WhatsApp */}
+            <h4 className="font-bold">Scan QR untuk bergabung grup WhatsApp</h4>
+
             <div className="mt-2 flex flex-col gap-4">
               {dataTransaction?.vouchers.map(
                 (voucher: { voucherId: string }) => (
@@ -81,10 +90,14 @@ const DetailTransaction = () => {
                     key={`voucher-${voucher.voucherId}`}
                   >
                     <CardBody className="gap-8 lg:flex-row">
-                      <div className="mx-auto mb-4 w-2/3 lg:m-0 lg:w-1/5">
-                        <QRCodeSVG
-                          value={voucher.voucherId}
-                          className="!h-full !w-full"
+                      {/* BARCODE QR VOUCHER ASLI DIHAPUS, DIGANTI DENGAN QR WHATSAPP */}
+                      <div className="mx-auto mb-4 flex w-2/3 items-center justify-center lg:m-0 lg:w-1/5">
+                        <Image
+                          src={whatsappQrPath} // Path ke gambar QR WhatsApp komunitas Anda
+                          alt="WhatsApp Community QR Code"
+                          width={150} // Sesuaikan ukuran
+                          height={150} // Sesuaikan ukuran
+                          quality={100}
                         />
                       </div>
                       <div className="space-y-2">
@@ -103,17 +116,38 @@ const DetailTransaction = () => {
                             {dataEvent?.isOnline ? "Online" : "Offline"}
                           </p>
                         </div>
-                        {dataEvent?.isOnline && (
+                        {/* Tampilkan Alamat jika Offline */}
+                        {!dataEvent?.isOnline &&
+                          dataEvent?.location?.address && (
+                            <div className="font-bold">
+                              <p className="text-foreground-500">Address</p>
+                              <p className="text-danger">
+                                {dataEvent.location.address}
+                              </p>
+                            </div>
+                          )}
+                        {/* Tombol "Join Now" untuk online ATAU offline (mengarah ke WA link) */}
+                        {/* Kondisi untuk menampilkan tombol Join Now */}
+                        {(dataEvent?.isOnline &&
+                          dataEvent?.location?.address) ||
+                        (!dataEvent?.isOnline && whatsappCommunityLink) ? (
                           <Button
                             as={Link}
-                            href={`${dataEvent?.location?.address}`}
+                            // Jika online, gunakan alamat event. Jika offline, gunakan link WA komunitas.
+                            href={
+                              dataEvent?.isOnline
+                                ? `${dataEvent?.location?.address}`
+                                : whatsappCommunityLink
+                            }
+                            target="_blank"
+                            rel="noopener noreferrer"
                             variant="bordered"
                             color="danger"
                             className="w-fit"
                           >
                             Join Now
                           </Button>
-                        )}
+                        ) : null}
                       </div>
                     </CardBody>
                   </Card>

@@ -72,7 +72,7 @@ const LocationTab = (props: PropTypes) => {
       <CardHeader className="flex-col items-center">
         <h1 className="w-full text-xl font-bold">Course Location</h1>
         <p className="w-full text-small text-default-400">
-          Manage location of this Course
+          Mengelola lokasi Kursus dan workshop ini
         </p>
       </CardHeader>
       <CardBody>

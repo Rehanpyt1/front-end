@@ -131,7 +131,7 @@ const LandingPageLayoutNavbar = () => {
                 >
                   Admin
                 </DropdownItem>
-                <DropdownItem key="profile" href="/member/profile">
+                <DropdownItem key="profile" href="/mahasiswa/profile">
                   Profile
                 </DropdownItem>
                 <DropdownItem key="signout" onPress={() => signOut()}>
@@ -190,7 +190,7 @@ const LandingPageLayoutNavbar = () => {
               <NavbarMenuItem>
                 <Link
                   className="font-medium text-default-700 hover:text-danger"
-                  href="/member/profile"
+                  href="/mahasiswa/profile"
                 >
                   Profile
                 </Link>

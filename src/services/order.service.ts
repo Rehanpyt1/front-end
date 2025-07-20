@@ -4,7 +4,7 @@ import { ICart } from "@/types/Ticket";
 
 const orderServices = {
   getOrders: (params: string) => instance.get(`${endpoint.ORDER}?${params}`),
-  getMemberOrder: (params: string) =>
+  getMahasiswaOrder: (params: string) =>
     instance.get(`${endpoint.ORDER}-history?${params}`),
   getOrderById: (id: string) => instance.get(`${endpoint.ORDER}/${id}`),
   createOrder: (payload: ICart) => instance.post(endpoint.ORDER, payload),

@@ -1,16 +1,16 @@
 import DashboardLayout from "@/components/layouts/DashboardLayout";
-import DetailTransaction from "@/components/views/Member/DetailTransaction";
+import DetailTransaction from "@/components/views/Mahasiswa/DetailTransaction";
 
-const DetailTransactionMemberPage = () => {
+const DetailTransactionMahasiswaPage = () => {
   return (
     <DashboardLayout
       title="Detail Transaksi"
       description="Informasi untuk transaksi khusus"
-      type="member"
+      type="mahasiswa"
     >
       <DetailTransaction />
     </DashboardLayout>
   );
 };
 
-export default DetailTransactionMemberPage;
+export default DetailTransactionMahasiswaPage;
