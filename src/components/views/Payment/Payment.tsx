@@ -42,7 +42,7 @@ const Payment = () => {
           className="mt-4 w-fit"
           variant="bordered"
           color="danger"
-          onPress={() => router.push(`/member/transaction/${order_id}`)}
+          onPress={() => router.push(`/mahasiswa/transaction/${order_id}`)}
         >
           Check your transaction here
         </Button>
