@@ -92,7 +92,7 @@ const DetailEvent = () => {
           <Tabs aria-label="Tab Detail Event" fullWidth>
             <Tab key="Description" title="Description">
               <h2 className="text-xl font-semibold text-foreground-700">
-                About Course
+                Materi yang dipelajari
               </h2>
               <Skeleton
                 className="mt-2 h-32 w-full rounded-lg"

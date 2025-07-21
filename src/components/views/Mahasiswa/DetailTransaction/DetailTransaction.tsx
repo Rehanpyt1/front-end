@@ -25,10 +25,10 @@ const DetailTransaction = () => {
       />
       <CardBody className="gap-8">
         <div className="flex flex-col gap-2">
-          <h4 className="font-bold">Order:</h4>
+          <h4 className="font-bold">Transaction:</h4>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <div>
-              <p className="text-sm font-semibold">Order ID:</p>
+              <p className="text-sm font-semibold">Transaction ID:</p>
               <Skeleton
                 isLoaded={!!dataTransaction?.orderId}
                 className="h-4 rounded-md"
