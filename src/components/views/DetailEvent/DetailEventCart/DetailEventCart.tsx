@@ -29,7 +29,7 @@ const DetailEventCart = (props: PropTypes) => {
       {session.status === "authenticated" ? (
         <CardBody className="gap-2">
           {cart.ticket === "" ? (
-            <p className="text-foreground-500"></p>
+            <p className="text-foreground-500">Add Transaction</p>
           ) : (
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">

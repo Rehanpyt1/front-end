@@ -6,6 +6,7 @@ import { convertTime } from "@/utils/date";
 import Link from "next/link";
 import Script from "next/script";
 import environment from "@/config/environment";
+
 const DetailTransaction = () => {
   const { dataTransaction, dataEvent, dataTicket } = useDetailTransaction();
   return (
@@ -90,6 +91,12 @@ const DetailTransaction = () => {
                           <p className="text-danger">
                             {`${convertTime(dataEvent?.startDate)} - ${convertTime(dataEvent?.endDate)}`}
                           </p>
+                          <div className="font-bold">
+                            <p className="text-foreground-500">Address</p>
+                            <p className="text-danger">
+                              {dataEvent?.location?.address}
+                            </p>
+                          </div>
                         </div>
                         <div className="font-bold">
                           <p className="text-foreground-500">Location</p>
@@ -108,12 +115,6 @@ const DetailTransaction = () => {
                             Join Now
                           </Button>
                         )}
-                        <div className="font-bold">
-                          <p className="text-foreground-500">Address</p>
-                          <p className="text-danger">
-                            {dataEvent.location.address}
-                          </p>
-                        </div>
                       </div>
                     </CardBody>
                   </Card>
