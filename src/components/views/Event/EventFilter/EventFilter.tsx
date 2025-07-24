@@ -92,7 +92,7 @@ const EventFilter = () => {
                   {...field}
                   label="Featured"
                   labelPlacement="outside"
-                  placeholder="Select Featured Event"
+                  placeholder="Select Featured Course"
                   variant="bordered"
                   defaultSelectedKeys={[`${currentIsFeatured}`]}
                   onChange={(e) => handleChangeIsFeatured(e.target.value)}

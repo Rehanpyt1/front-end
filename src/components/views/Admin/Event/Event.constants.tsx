@@ -1,5 +1,5 @@
 const COLUMN_LISTS_EVENT = [
-  { name: "BANNER", uid: "banner" },
+  { name: "IMAGE", uid: "banner" },
   { name: "NAME", uid: "name" },
   { name: "START DATE", uid: "startDate" },
   { name: "END DATE", uid: "endDate" },

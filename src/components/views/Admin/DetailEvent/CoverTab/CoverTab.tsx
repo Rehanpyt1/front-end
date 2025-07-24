@@ -44,9 +44,9 @@ const CoverTab = (props: PropTypes) => {
   return (
     <Card className="w-full p-4 lg:w-1/2">
       <CardHeader className="flex-col items-center">
-        <h1 className="w-full text-xl font-bold">Course Cover</h1>
+        <h1 className="w-full text-xl font-bold">Cover</h1>
         <p className="w-full text-small text-default-400">
-          Manage cover of this Course
+          Mengelola Cover gambar Kursus dan Workshop
         </p>
       </CardHeader>
       <CardBody>

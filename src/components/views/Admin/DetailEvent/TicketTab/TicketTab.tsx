@@ -59,23 +59,21 @@ const TicketTab = () => {
       <Card className="w-full p-4">
         <CardHeader className="items-center justify-between">
           <div className="flex flex-col items-center">
-            <h1 className="w-full text-xl font-bold">
-              Tiket kursus & workshop
-            </h1>
+            <h1 className="w-full text-xl font-bold">Kuota Pendaftaran</h1>
             <p className="w-full text-small text-default-400">
               Mengelola informasi Kuota tersedia untuk pendaftaran kursus &
               workshop
             </p>
           </div>
           <Button color="danger" onPress={addTicketModal.onOpen}>
-            Add New Ticket
+            Add Kuota Pendaftaran
           </Button>
         </CardHeader>
         <CardBody className="pt-0">
           <DataTable
             columns={COLUMN_LISTS_TICKET}
             data={dataTicket || []}
-            emptyContent="Ticket is empty"
+            emptyContent="Kuota is empty"
             isLoading={isPendingTicket || isRefetchingTicket}
             renderCell={renderCell}
             showLimit={false}

@@ -4,8 +4,8 @@ import DetailTransaction from "@/components/views/Admin/DetailTransaction";
 const DetailTransactionAdminPage = () => {
   return (
     <DashboardLayout
-      title="Detail Transaksi"
-      description="Informasi Transaksi"
+      title="Detail Bukti Pendaftaran Mahasiswa"
+      description="Informasi Bukti Pembayaran Mahasiswa"
       type="admin"
     >
       <DetailTransaction />

@@ -8,22 +8,29 @@ import {
 
 const SIDEBAR_ADMIN = [
   {
-    key: "event",
-    label: "Detail Information",
-    href: "/admin/event",
-    icon: <CiViewList />,
-  },
-  {
     key: "category",
     label: "Category",
     href: "/admin/category",
     icon: <CiShoppingTag />,
   },
   {
+    key: "event",
+    label: "Detail Course",
+    href: "/admin/event",
+    icon: <CiViewList />,
+  },
+
+  {
     key: "banner",
     label: "Banner",
     href: "/admin/banner",
     icon: <CiBookmark />,
+  },
+  {
+    key: "user",
+    label: "User",
+    href: "/admin/user",
+    icon: <CiUser />,
   },
   {
     key: "transaction",
@@ -36,13 +43,13 @@ const SIDEBAR_ADMIN = [
 const SIDEBAR_MAHASISWA = [
   {
     key: "transaction",
-    label: "Transaction",
+    label: "Detail Transaksi",
     href: "/mahasiswa/transaction",
     icon: <CiWallet />,
   },
   {
     key: "profile",
-    label: "Profile",
+    label: "Edit Profile",
     href: "/mahasiswa/profile",
     icon: <CiUser />,
   },

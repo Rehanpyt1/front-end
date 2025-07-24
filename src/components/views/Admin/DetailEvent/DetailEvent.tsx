@@ -44,7 +44,7 @@ const DetailEvent = () => {
           isSuccessUpdate={isSuccessMutateUpdateEvent}
         />
       </Tab>
-      <Tab key="ticket" title="ticket">
+      <Tab key="ticket" title="Quota">
         <TicketTab />
       </Tab>
     </Tabs>
