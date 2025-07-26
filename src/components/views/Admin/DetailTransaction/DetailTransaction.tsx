@@ -13,10 +13,10 @@ const DetailTransaction = () => {
     <Card className="px-5 py-4">
       <CardBody className="gap-8">
         <div className="flex flex-col gap-2">
-          <h4 className="font-bold">Order:</h4>
+          <h4 className="font-bold">Transaction ID:</h4>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <div>
-              <p className="text-sm font-semibold">Order ID:</p>
+              <p className="text-sm font-semibold">Transaction ID:</p>
               <Skeleton
                 isLoaded={!!dataTransaction?.orderId}
                 className="h-4 rounded-md"
@@ -62,6 +62,16 @@ const DetailTransaction = () => {
                 </Chip>
               </Skeleton>
             </div>
+
+            <div>
+              <p className="text-sm font-semibold">Id Pengguna:</p>
+              <Skeleton
+                isLoaded={!!dataTransaction?.createdBy}
+                className="h-4 rounded-md"
+              >
+                <p className="text-sm">{dataTransaction?.createdBy}</p>
+              </Skeleton>
+            </div>
           </div>
         </div>
         {dataTransaction?.status === "completed" && (
@@ -86,21 +96,28 @@ const DetailTransaction = () => {
                         <h2 className="text-2xl font-bold text-danger">
                           {dataEvent?.name}
                         </h2>
-                        <div className="font-bold">
-                          <p className="text-foreground-500">Date</p>
-                          <p className="text-danger">
-                            {`${convertTime(dataEvent?.startDate)} - ${convertTime(dataEvent?.endDate)}`}
+
+                        <div className="mb-4">
+                          <p className="font-bold text-foreground-500">
+                            Waktu Pelaksanaan
                           </p>
-                          <div className="font-bold">
-                            <p className="text-foreground-500">Address</p>
-                            <p className="text-danger">
-                              {dataEvent?.location?.address}
-                            </p>
-                          </div>
+                          <p className="font-bold text-danger">
+                            {convertTime(dataEvent?.endDate)}
+                          </p>
+
+                          <p className="mt-2 font-bold text-foreground-500">
+                            Address
+                          </p>
+                          <p className="font-bold text-danger">
+                            {dataEvent?.location?.address}
+                          </p>
                         </div>
-                        <div className="font-bold">
-                          <p className="text-foreground-500">Location</p>
-                          <p className="text-danger">
+
+                        <div className="mb-4">
+                          <p className="font-bold text-foreground-500">
+                            Location
+                          </p>
+                          <p className="font-bold text-danger">
                             {dataEvent?.isOnline ? "Online" : "Offline"}
                           </p>
                         </div>

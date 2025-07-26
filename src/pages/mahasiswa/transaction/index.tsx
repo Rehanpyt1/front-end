@@ -5,7 +5,7 @@ const TransactionMahasiswaPage = () => {
   return (
     <DashboardLayout
       title="Detail Transaksi"
-      description="Daftar semua transaksi"
+      description="klik tombol actions untuk melihat bukti pembayaran"
       type="mahasiswa"
     >
       <Transaction />

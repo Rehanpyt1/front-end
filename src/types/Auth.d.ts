@@ -46,6 +46,12 @@ interface IUpdatePassword {
   password: string;
   confirmPassword: string;
 }
+interface IUser {
+  fullName?: string;
+  email?: string;
+  npm?: string;
+  role?: string;
+}
 
 export type {
   IRegister,
@@ -56,4 +62,5 @@ export type {
   ILogin,
   IProfile,
   IUpdatePassword,
+  IUser,
 };

@@ -1,3 +1,5 @@
+// Detail.Transaction.tsx:
+// Jika online, gunakan link WA komunitas . Jika offline, gunakan link WA komunitas.
 import { Button, Card, CardBody, Chip, Skeleton } from "@heroui/react";
 import useDetailTransaction from "./useDetailTransaction";
 import { convertIDR } from "@/utils/currency";
@@ -6,15 +8,14 @@ import { convertTime } from "@/utils/date";
 import Link from "next/link";
 import Script from "next/script";
 import environment from "@/config/environment";
-import Image from "next/image"; // Import komponen Image dari Next.js
+import Image from "next/image";
 
 const DetailTransaction = () => {
   const { dataTransaction, dataEvent, dataTicket } = useDetailTransaction();
 
-  // Tautan WhatsApp komunitas Anda (HARDCODED)
   const whatsappCommunityLink =
     "https://chat.whatsapp.com/IvBufSZfBas7Lh2HZ9elZC";
-  const whatsappQrPath = "/images/QRcode/qr-code.png"; // Path ke gambar QR WhatsApp komunitas Anda
+  const whatsappQrPath = "/images/QRcode/qr-code.png";
 
   return (
     <Card className="px-5 py-4">
@@ -105,9 +106,11 @@ const DetailTransaction = () => {
                           {dataEvent?.name}
                         </h2>
                         <div className="font-bold">
-                          <p className="text-foreground-500">Date</p>
+                          <p className="text-foreground-500">
+                            Waktu Pelaksanaan
+                          </p>
                           <p className="text-danger">
-                            {`${convertTime(dataEvent?.startDate)} - ${convertTime(dataEvent?.endDate)}`}
+                            {convertTime(dataEvent?.endDate)}
                           </p>
                         </div>
                         <div className="font-bold">
@@ -126,28 +129,20 @@ const DetailTransaction = () => {
                               </p>
                             </div>
                           )}
-                        {/* Tombol "Join Now" untuk online ATAU offline (mengarah ke WA link) */}
-                        {/* Kondisi untuk menampilkan tombol Join Now */}
-                        {(dataEvent?.isOnline &&
-                          dataEvent?.location?.address) ||
-                        (!dataEvent?.isOnline && whatsappCommunityLink) ? (
+
+                        {whatsappCommunityLink && (
                           <Button
                             as={Link}
-                            // Jika online, gunakan alamat event. Jika offline, gunakan link WA komunitas.
-                            href={
-                              dataEvent?.isOnline
-                                ? `${dataEvent?.location?.address}`
-                                : whatsappCommunityLink
-                            }
+                            href={whatsappCommunityLink}
                             target="_blank"
                             rel="noopener noreferrer"
                             variant="bordered"
                             color="danger"
                             className="w-fit"
                           >
-                            Join Now
+                            Join Whatsapp
                           </Button>
-                        ) : null}
+                        )}
                       </div>
                     </CardBody>
                   </Card>

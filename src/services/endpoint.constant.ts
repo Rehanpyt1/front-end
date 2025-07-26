@@ -7,6 +7,7 @@ const endpoint = {
   ORDER: "/orders",
   REGION: "/regions",
   TICKET: "/tickets",
+  USER: "/users",
 };
 
 export default endpoint;
