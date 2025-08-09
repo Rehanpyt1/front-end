@@ -54,7 +54,7 @@ const AddTicketModal = (props: PropTypes) => {
     >
       <form onSubmit={handleSubmitForm(handleAddTicket)}>
         <ModalContent className="m-4">
-          <ModalHeader>Add Ticket</ModalHeader>
+          <ModalHeader>Add Kuota Pendaftaran</ModalHeader>
           <ModalBody>
             <div className="flex flex-col gap-4">
               <p className="text-sm font-bold">Information</p>
@@ -135,7 +135,7 @@ const AddTicketModal = (props: PropTypes) => {
               {isPendingMutateAddTicket ? (
                 <Spinner size="sm" color="white" />
               ) : (
-                "Create Ticket"
+                "Create"
               )}
             </Button>
           </ModalFooter>
