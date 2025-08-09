@@ -52,10 +52,10 @@ const DeleteTicketModal = (props: PropTypes) => {
       scrollBehavior="inside"
     >
       <ModalContent className="m-4">
-        <ModalHeader>Delete Ticket</ModalHeader>
+        <ModalHeader>Delete Kuota</ModalHeader>
         <ModalBody>
           <p className="text-medium">
-            Are you sure you want to delete this ticket?
+            Are you sure you want to delete this kuota?
           </p>
         </ModalBody>
         <ModalFooter>
@@ -79,7 +79,7 @@ const DeleteTicketModal = (props: PropTypes) => {
             {isPendingMutateDeleteTicket ? (
               <Spinner size="sm" color="white" />
             ) : (
-              "Delete Ticket"
+              "Delete kuota"
             )}
           </Button>
         </ModalFooter>

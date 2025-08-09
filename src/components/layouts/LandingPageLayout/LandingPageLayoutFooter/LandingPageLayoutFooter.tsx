@@ -16,8 +16,8 @@ const LandingPageLayoutFooter = () => {
         <div>
           <h4 className="text-xl text-white">Customer Service</h4>
           <p className="text-gray-600">
-            <Link href="mailto:hello@acara.id">hello@course.id</Link> |{" "}
-            <Link href="tel:+621234567890">+62 1234 5678 90</Link>
+            <Link href="mailto:hello@acara.id">rehanputra228@gmail.com</Link> |{" "}
+            <Link href="tel:+621234567890">+62 812 9369 3573</Link>
           </p>
         </div>
         <div>

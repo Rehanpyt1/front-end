@@ -1,7 +1,6 @@
-import { Button, Card, CardBody, Chip, Skeleton } from "@heroui/react";
+import { Button, Card, CardBody, Chip, Skeleton, Divider } from "@heroui/react";
 import useDetailTransaction from "./useDetailTransaction";
 import { convertIDR } from "@/utils/currency";
-import { QRCodeSVG } from "qrcode.react";
 import { convertTime } from "@/utils/date";
 import Link from "next/link";
 import Script from "next/script";
@@ -10,138 +9,151 @@ import environment from "@/config/environment";
 const DetailTransaction = () => {
   const { dataTransaction, dataEvent, dataTicket } = useDetailTransaction();
   return (
-    <Card className="px-5 py-4">
-      <CardBody className="gap-8">
-        <div className="flex flex-col gap-2">
-          <h4 className="font-bold">Transaction ID:</h4>
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <div>
-              <p className="text-sm font-semibold">Transaction ID:</p>
+    <div className="w-full space-y-6">
+      {/* Transaction Info Card */}
+      <Card className="border-0 shadow-lg">
+        <CardBody className="p-6">
+          <h2 className="mb-4 text-lg font-bold text-gray-800">
+            Transaction ID:
+          </h2>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <div className="space-y-2">
+              <p className="text-sm font-semibold text-gray-600">
+                Transaction ID:
+              </p>
               <Skeleton
                 isLoaded={!!dataTransaction?.orderId}
-                className="h-4 rounded-md"
+                className="h-5 rounded-md"
               >
-                <p className="text-sm">{dataTransaction?.orderId}</p>
+                <p className="rounded-md bg-gray-100 px-3 py-2 font-mono text-sm">
+                  {dataTransaction?.orderId}
+                </p>
               </Skeleton>
             </div>
-            <div>
-              <p className="text-sm font-semibold">Course:</p>
+            <div className="space-y-2">
+              <p className="text-sm font-semibold text-gray-600">Course:</p>
               <Skeleton
                 isLoaded={!!dataTicket?.name}
-                className="h-4 rounded-md"
+                className="h-5 rounded-md"
               >
-                <p className="text-sm">{`${dataTicket?.name} (${convertIDR(dataTicket?.price)}) x ${dataTransaction?.quantity}`}</p>
+                <p className="text-sm font-medium">{`${dataTicket?.name} (${convertIDR(dataTicket?.price)}) x ${dataTransaction?.quantity}`}</p>
               </Skeleton>
             </div>
-            <div>
-              <p className="text-sm font-semibold">Total:</p>
+            <div className="space-y-2">
+              <p className="text-sm font-semibold text-gray-600">Total:</p>
               <Skeleton
                 isLoaded={!!dataTransaction?.total}
-                className="h-4 rounded-md"
+                className="h-5 rounded-md"
               >
-                <p className="text-sm">{convertIDR(dataTransaction?.total)}</p>
+                <p className="text-lg font-bold text-green-600">
+                  {convertIDR(dataTransaction?.total)}
+                </p>
               </Skeleton>
             </div>
-            <div>
-              <p className="text-sm font-semibold">Status:</p>
+            <div className="space-y-2">
+              <p className="text-sm font-semibold text-gray-600">Status:</p>
               <Skeleton
                 isLoaded={!!dataTransaction?.status}
-                className="h-4 rounded-md"
+                className="h-6 w-fit rounded-md"
               >
                 <Chip
-                  className="capitalize"
+                  className="font-medium capitalize"
                   color={
                     dataTransaction?.status === "completed"
                       ? "success"
                       : "warning"
                   }
                   variant="flat"
-                  size="sm"
+                  size="md"
                 >
                   {dataTransaction?.status}
                 </Chip>
               </Skeleton>
             </div>
-
-            <div>
-              <p className="text-sm font-semibold">Id Pengguna:</p>
-              <Skeleton
-                isLoaded={!!dataTransaction?.createdBy}
-                className="h-4 rounded-md"
-              >
-                <p className="text-sm">{dataTransaction?.createdBy}</p>
-              </Skeleton>
-            </div>
           </div>
-        </div>
-        {dataTransaction?.status === "completed" && (
-          <div className="flex flex-col gap-2">
-            <h4 className="font-bold">Course:</h4>
-            <div className="mt-2 flex flex-col gap-4">
+        </CardBody>
+      </Card>
+      {/* Course Details Card */}
+      {dataTransaction?.status === "completed" && (
+        <Card className="border-0 shadow-lg">
+          <CardBody className="p-6">
+            <h2 className="mb-4 text-lg font-bold text-gray-800">Course:</h2>
+            <div className="space-y-4">
               {dataTransaction?.vouchers.map(
                 (voucher: { voucherId: string }) => (
                   <Card
                     shadow="sm"
-                    className="p-4 pt-6 lg:p-2"
+                    className="border border-gray-200 bg-white"
                     key={`voucher-${voucher.voucherId}`}
                   >
-                    <CardBody className="gap-8 lg:flex-row">
-                      <div className="mx-auto mb-4 w-2/3 lg:m-0 lg:w-1/5">
-                        <QRCodeSVG
-                          value={voucher.voucherId}
-                          className="!h-full !w-full"
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <h2 className="text-2xl font-bold text-danger">
+                    <CardBody className="p-6">
+                      <div className="space-y-4">
+                        <h3 className="text-2xl font-bold text-red-600">
                           {dataEvent?.name}
-                        </h2>
+                        </h3>
 
-                        <div className="mb-4">
-                          <p className="font-bold text-foreground-500">
-                            Waktu Pelaksanaan
-                          </p>
-                          <p className="font-bold text-danger">
-                            {convertTime(dataEvent?.endDate)}
-                          </p>
+                        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                          <div className="space-y-3">
+                            <div>
+                              <p className="text-sm font-semibold text-gray-600">
+                                Waktu Pelaksanaan
+                              </p>
+                              <p className="text-lg font-bold text-red-600">
+                                {convertTime(dataEvent?.endDate)}
+                              </p>
+                            </div>
 
-                          <p className="mt-2 font-bold text-foreground-500">
-                            Address
-                          </p>
-                          <p className="font-bold text-danger">
-                            {dataEvent?.location?.address}
-                          </p>
+                            <div>
+                              <p className="text-sm font-semibold text-gray-600">
+                                Address
+                              </p>
+                              <p className="font-bold text-red-600">
+                                {dataEvent?.location?.address}
+                              </p>
+                            </div>
+
+                            <div>
+                              <p className="text-sm font-semibold text-gray-600">
+                                Location
+                              </p>
+                              <Chip
+                                color={
+                                  dataEvent?.isOnline ? "primary" : "secondary"
+                                }
+                                variant="flat"
+                                size="md"
+                                className="font-bold"
+                              >
+                                {dataEvent?.isOnline ? "Online" : "Offline"}
+                              </Chip>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            {dataEvent?.isOnline && (
+                              <Button
+                                as={Link}
+                                href={`${dataEvent?.location?.address}`}
+                                color="danger"
+                                variant="solid"
+                                size="md"
+                                className="font-semibold"
+                              >
+                                Join Now
+                              </Button>
+                            )}
+                          </div>
                         </div>
-
-                        <div className="mb-4">
-                          <p className="font-bold text-foreground-500">
-                            Location
-                          </p>
-                          <p className="font-bold text-danger">
-                            {dataEvent?.isOnline ? "Online" : "Offline"}
-                          </p>
-                        </div>
-                        {dataEvent?.isOnline && (
-                          <Button
-                            as={Link}
-                            href={`${dataEvent?.location?.address}`}
-                            variant="bordered"
-                            color="danger"
-                            className="w-fit"
-                          >
-                            Join Now
-                          </Button>
-                        )}
                       </div>
                     </CardBody>
                   </Card>
                 ),
               )}
             </div>
-          </div>
-        )}
-      </CardBody>
-    </Card>
+          </CardBody>
+        </Card>
+      )}
+    </div>
   );
 };
 

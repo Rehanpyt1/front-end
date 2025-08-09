@@ -106,7 +106,7 @@ const Register = () => {
                 <Input
                   {...field}
                   type={visiblePassword.password ? "text" : "password"}
-                  label="Password"
+                  label=" Password kombinasi huruf kapital dan angka"
                   variant="bordered"
                   autoComplete="off"
                   isInvalid={errors.password !== undefined}

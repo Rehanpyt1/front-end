@@ -25,7 +25,7 @@ const RegisterSuccess = () => {
           Berhasil Membuat Akun
         </h1>
         <p className="text-xl font-bold text-default-500">
-          Periksa email Anda untuk aktivasi akun
+          Periksa email Anda didalam Spam atau Kotak Masuk untuk aktivasi akun
         </p>
         <Button
           className="mt-4 w-fit"
