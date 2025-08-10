@@ -78,7 +78,7 @@ const DeleteEventModal = (props: PropTypes) => {
             {isPendingMutateDeleteEvent ? (
               <Spinner size="sm" color="white" />
             ) : (
-              "Delete Event"
+              "Delete"
             )}
           </Button>
         </ModalFooter>
