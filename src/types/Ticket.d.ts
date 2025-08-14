@@ -9,7 +9,7 @@ interface ITicket {
 
 interface ICart {
   events: string;
-  ticket: string;
+  ticket: striang;
   quantity: number;
 }
 

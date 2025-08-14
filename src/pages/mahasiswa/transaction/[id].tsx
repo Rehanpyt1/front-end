@@ -4,8 +4,8 @@ import DetailTransaction from "@/components/views/Mahasiswa/DetailTransaction";
 const DetailTransactionMahasiswaPage = () => {
   return (
     <DashboardLayout
-      title="Bukti Pembayaran"
-      description="Informasi Bukti Pembayaran Mahasiswa"
+      title="Bukti Pendaftaran"
+      description="Informasi Bukti Pendaftaran Mahasiswa"
       type="mahasiswa"
     >
       <DetailTransaction />
